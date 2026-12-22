@@ -3,7 +3,7 @@
 > Founding Engineer at KeiroLabs building AI search APIs, agent browsers and MCP servers. Works in Go, TypeScript and Python. B.Tech in Computer Science, Bennett University, 2026.
 
 ## Work
-- KeiroLabs, Founding Engineer (Jun 2026 - now): search, extraction and research APIs for a platform with 1,500 users and 105,000+ requests a day; an agent browser driven through MCP; an MCP server; billing on a credits ledger; SEO and AEO for the website.
+- KeiroLabs, Founding Engineer (Jun 2026 - now): search, extraction and research APIs for a platform with 1,500 users and 105,000+ requests a day; an MCP server; billing on a credits ledger; SEO and AEO for the website.
 - Metabees, Production Engineering Intern (Aug 2025 - Jun 2026): production microservices, CI/CD with GitHub Actions, AWS EC2, Nginx.
 - Knowledge Chakra, Tech Intern (May - Jul 2025): React and MongoDB portals, AI resume parsing.
 - IITI DRISHTI CPS Foundation, Project Intern, GenAI (Jan - Jul 2024): REST APIs and LLM workflows.
@@ -11,7 +11,7 @@
 ## Projects
 - [Keiroid](https://kumarroushan9234.github.io/Keiroid/): open source Chromium browser that AI tools drive through MCP.
 - [OSS-Railway](https://kumarroushan9234.github.io/OSS-Railway/): self-hosted deploy platform for apps and databases, with an MCP endpoint for agents.
-- [KeiroLake](https://kumarroushan9234.github.io/Keirolake/): private data lake and AI gateway with an OpenAI-compatible API and MCP.
+- [KeiroLake](https://github.com/KumarRoushan9234/Keirolake): private data lake and AI gateway with an OpenAI-compatible API and MCP.
 - [PlanCrest](https://github.com/KumarRoushan9234/PlanCrest): self-hosted project management.
 
 ## Links

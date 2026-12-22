@@ -29,13 +29,12 @@ const COMMANDS = {
   now: () => [
     [{ t: "keirolabs", c: "k" }, { t: "  1,500 users · 105k+ requests/day", c: "m" }],
     ["  ├─ search, extract and research APIs"],
-    ["  ├─ an agent browser driven over MCP"],
     ["  ├─ the MCP server for Claude and other agents"],
     ["  └─ billing, monitoring, SEO and AEO"],
   ],
   projects: () => [
     [{ t: "oss-railway/  ", c: "k" }, { t: "self-hosted deploys, 35-tool MCP  ", c: "m" }, { t: "open ↗", href: "https://kumarroushan9234.github.io/OSS-Railway/" }],
-    [{ t: "keirolake/    ", c: "k" }, { t: "local-first AI data lake           ", c: "m" }, { t: "open ↗", href: "https://kumarroushan9234.github.io/Keirolake/" }],
+    [{ t: "keirolake/    ", c: "k" }, { t: "local-first AI data lake           ", c: "m" }, { t: "open ↗", href: "https://github.com/KumarRoushan9234/Keirolake" }],
     [{ t: "plancrest/    ", c: "k" }, { t: "self-hosted project management     ", c: "m" }, { t: "open ↗", href: "https://github.com/KumarRoushan9234/PlanCrest" }],
   ],
   stack: () => [
