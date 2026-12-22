@@ -250,3 +250,76 @@ addEventListener("scroll", () => {
   if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return
   for (const a of navLinks) a.classList.toggle("here", a === navLinks.at(-1))
 }, { passive: true })
+
+// Project cards lean toward the mouse.
+if (!still) {
+  for (const card of document.querySelectorAll(".feature")) {
+    card.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return
+      const box = card.getBoundingClientRect()
+      const x = (e.clientX - box.left) / box.width - 0.5
+      const y = (e.clientY - box.top) / box.height - 0.5
+      card.style.rotate = `${-y} ${x} 0 ${Math.hypot(x, y) * 5}deg`
+    })
+    card.addEventListener("pointerleave", () => { card.style.rotate = "none" })
+  }
+}
+
+// Globe: points on a sphere, joined to their neighbours, turning slowly in perspective.
+{
+  const canvas = document.querySelector(".globe")
+  const ctx = canvas.getContext("2d")
+  const COUNT = 160
+  const points = Array.from({ length: COUNT }, (_, i) => {
+    const y = 1 - (2 * (i + 0.5)) / COUNT
+    const r = Math.sqrt(1 - y * y)
+    const a = i * Math.PI * (3 - Math.sqrt(5))
+    return [Math.cos(a) * r, y, Math.sin(a) * r]
+  })
+  const links = []
+  points.forEach((p, i) => {
+    for (let j = i + 1; j < COUNT; j++) {
+      if (Math.hypot(p[0] - points[j][0], p[1] - points[j][1], p[2] - points[j][2]) < 0.34) links.push([i, j])
+    }
+  })
+  let shown = false
+
+  function draw(now) {
+    const size = canvas.clientWidth
+    const dpr = Math.min(2, devicePixelRatio)
+    if (canvas.width !== Math.round(size * dpr)) canvas.width = canvas.height = Math.round(size * dpr)
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.clearRect(0, 0, size, size)
+    const a = now / 5000, tilt = 0.4
+    const flat = points.map(([x, y, z]) => {
+      const x1 = x * Math.cos(a) - z * Math.sin(a)
+      const z1 = x * Math.sin(a) + z * Math.cos(a)
+      const y1 = y * Math.cos(tilt) - z1 * Math.sin(tilt)
+      const z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt)
+      const k = 3 / (3 + z2)
+      return [size / 2 + x1 * k * size * 0.34, size / 2 + y1 * k * size * 0.34, (1 - z2) / 2]
+    })
+    const style = getComputedStyle(canvas)
+    ctx.strokeStyle = ctx.fillStyle = style.getPropertyValue("--accent")
+    for (const [i, j] of links) {
+      ctx.globalAlpha = 0.05 + 0.3 * flat[i][2]
+      ctx.beginPath()
+      ctx.moveTo(flat[i][0], flat[i][1])
+      ctx.lineTo(flat[j][0], flat[j][1])
+      ctx.stroke()
+    }
+    for (const [x, y, near] of flat) {
+      ctx.globalAlpha = 0.2 + 0.8 * near
+      ctx.beginPath()
+      ctx.arc(x, y, 0.6 + near * 1.6, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    if (shown && !still) requestAnimationFrame(draw)
+  }
+
+  new IntersectionObserver(([entry]) => {
+    const was = shown
+    shown = entry.isIntersecting
+    if (shown && !was) requestAnimationFrame(draw)
+  }).observe(canvas)
+}

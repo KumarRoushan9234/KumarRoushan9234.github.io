@@ -18,6 +18,8 @@ const COMMANDS = {
       ["projects", "things I've shipped"],
       ["stack", "tools I use"],
       ["contact", "ways to reach me"],
+      ["deploy", "watch a deploy"],
+      ["donut", "spin a 3D donut"],
       ["resume", "print a one-page resume"],
       ["hire", "open your mail app"],
       ["clear", "clear the screen"],
@@ -47,6 +49,8 @@ const COMMANDS = {
     [{ t: "github    ", c: "k" }, { t: "KumarRoushan9234", href: LINKS.github }],
     [{ t: "linkedin  ", c: "k" }, { t: "kumar-roushan", href: LINKS.linkedin }],
   ],
+  deploy: () => animate(deployFrame, 34, 90),
+  donut: () => animate(donutFrame, 70, 70),
   ls: () => [[{ t: "work/  projects/  stack.txt  contact.txt  resume.pdf", c: "k" }]],
   resume: () => { setTimeout(() => print(), 300); return [[{ t: "opening print dialog…", c: "m" }]] },
   hire: () => { setTimeout(() => { location.href = MAILTO }, 500); return [[{ t: "✓ ", c: "ok" }, "opening your mail app…"]] },
@@ -66,10 +70,54 @@ const input = term.querySelector("input")
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches
 const history = []
 let back = 0
-let intro = true
+let demo = true
+let onScreen = false
+let interrupted = false
 let queue = Promise.resolve()
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, still ? 0 : ms))
+
+// Commands that move: one block redrawn frame by frame until it ends or the visitor takes over.
+async function animate(draw, frames, ms) {
+  const block = document.createElement("pre")
+  block.setAttribute("aria-hidden", "true")
+  out.append(block)
+  for (let f = still ? frames - 1 : 0; f < frames && !interrupted; f++) {
+    block.textContent = draw(f, frames)
+    out.scrollTop = out.scrollHeight
+    await sleep(ms)
+  }
+}
+
+function deployFrame(f, frames) {
+  const spin = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"[f % 10]
+  return ["clone", "build", "health check"].map((step, i) => {
+    const p = Math.max(0, Math.min(1, (f / (frames - 4)) * 3 - i))
+    const fill = Math.round(p * 16)
+    return `${p === 1 ? "✓" : p ? spin : "·"} ${step.padEnd(13)}${"#".repeat(fill)}${"·".repeat(16 - fill)}`
+  }).join("\n") + (f >= frames - 1 ? "\n✓ live" : "")
+}
+
+// The classic ASCII torus: project points on a rotating ring and shade them by their normal.
+function donutFrame(f) {
+  const W = 34, H = 13, A = f * 0.09, B = f * 0.05
+  const chars = Array(W * H).fill(" "), depth = Array(W * H).fill(0)
+  for (let j = 0; j < 6.28; j += 0.09) {
+    for (let i = 0; i < 6.28; i += 0.03) {
+      const h = Math.cos(j) + 2
+      const D = 1 / (Math.sin(i) * h * Math.sin(A) + Math.sin(j) * Math.cos(A) + 5)
+      const u = Math.sin(i) * h * Math.cos(A) - Math.sin(j) * Math.sin(A)
+      const x = Math.floor(W / 2 + 26 * D * (Math.cos(i) * h * Math.cos(B) - u * Math.sin(B)))
+      const y = Math.floor(H / 2 + 10 * D * (Math.cos(i) * h * Math.sin(B) + u * Math.cos(B)))
+      const at = x + W * y
+      if (x < 0 || x >= W || y < 0 || y >= H || D <= depth[at]) continue
+      const light = 8 * ((Math.sin(j) * Math.sin(A) - Math.sin(i) * Math.cos(j) * Math.cos(A)) * Math.cos(B) - Math.sin(i) * Math.cos(j) * Math.sin(A) - Math.sin(j) * Math.cos(A) - Math.cos(i) * Math.cos(j) * Math.sin(B))
+      depth[at] = D
+      chars[at] = ".,-~:;=!*#$@"[Math.max(0, Math.floor(light))]
+    }
+  }
+  return Array.from({ length: H }, (_, y) => chars.slice(y * W, y * W + W).join("")).join("\n")
+}
 
 function line(parts, cls) {
   const row = document.createElement("div")
@@ -98,6 +146,7 @@ function resolve(raw) {
 }
 
 async function run(raw, typed = false) {
+  interrupted = false
   const echo = line([{ t: "$ ", c: "p" }, ""], "cmd")
   if (typed) {
     for (const ch of raw) { echo.lastChild.textContent += ch; await sleep(55 + Math.random() * 45) }
@@ -110,6 +159,7 @@ async function run(raw, typed = false) {
   if (name === "clear") { out.textContent = ""; return }
   const cmd = COMMANDS[name]
   const lines = cmd ? cmd(arg) : [[{ t: `command not found: ${name}. try `, c: "m" }, { t: "help", c: "k" }]]
+  if (!Array.isArray(lines)) return lines
   for (const l of lines) { line(l, "o"); await sleep(40) }
 }
 
@@ -118,13 +168,16 @@ function enqueue(raw, typed) {
   return queue
 }
 
-function stopIntro() {
-  intro = false
+// The first touch ends the demo and hands the terminal to the visitor.
+function takeOver() {
+  demo = false
+  interrupted = true
+  out.setAttribute("aria-live", "polite")
 }
 
 form.addEventListener("submit", (e) => {
   e.preventDefault()
-  stopIntro()
+  takeOver()
   const raw = input.value
   input.value = ""
   if (raw.trim()) history.push(raw)
@@ -137,24 +190,33 @@ input.addEventListener("keydown", (e) => {
   if (e.key === "ArrowDown") { back = Math.min(history.length, back + 1); input.value = history[back] || "" }
   if (e.key === "l" && e.ctrlKey) { e.preventDefault(); out.textContent = "" }
 })
-input.addEventListener("focus", stopIntro)
+input.addEventListener("focus", takeOver)
 
 term.querySelector(".term-try").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-cmd]")
   if (!btn) return
-  stopIntro()
+  takeOver()
   enqueue(btn.dataset.cmd, true)
 })
 
 out.addEventListener("click", () => { if (!getSelection().toString()) input.focus({ preventScroll: true }) })
 
-// Intro plays once, when the terminal first scrolls into view.
-const seen = new IntersectionObserver(async ([entry]) => {
-  if (!entry.isIntersecting) return
-  seen.disconnect()
+term.addEventListener("pointerdown", takeOver)
+
+// Demo loops while the terminal is on screen and nobody has touched it.
+new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting }).observe(term)
+
+async function play() {
+  if (still) { for (const cmd of ["whoami", "now"]) await enqueue(cmd, true); return }
+  const script = ["whoami", "now", "deploy", "projects", "donut", "stack"]
+  out.setAttribute("aria-live", "off")
   await sleep(900)
-  for (const cmd of ["whoami", "now"]) { if (intro) await enqueue(cmd, true); await sleep(500) }
-  intro = false
-})
-seen.observe(term)
+  for (let i = 0; demo; ) {
+    if (!onScreen || document.hidden) { await sleep(500); continue }
+    out.textContent = ""
+    await enqueue(script[i++ % script.length], true)
+    await sleep(2600)
+  }
+}
+play()
 }
