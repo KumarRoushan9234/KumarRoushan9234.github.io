@@ -199,9 +199,12 @@ term.querySelector(".term-try").addEventListener("click", (e) => {
   enqueue(btn.dataset.cmd, true)
 })
 
-out.addEventListener("click", () => { if (!getSelection().toString()) input.focus({ preventScroll: true }) })
+out.addEventListener("click", () => {
+  // Not on touch screens: a stray tap should not open the keyboard.
+  if (matchMedia("(pointer: fine)").matches && !getSelection().toString()) input.focus({ preventScroll: true })
+})
 
-term.addEventListener("pointerdown", takeOver)
+term.addEventListener("click", takeOver)
 
 // Demo loops while the terminal is on screen and nobody has touched it.
 new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting }).observe(term)

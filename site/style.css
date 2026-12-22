@@ -383,3 +383,42 @@ h3 span { color: var(--muted); font-weight: 400; }
 body:has(.lost)::after { display: none; }
 
 @media (max-width: 720px) { .globe { width: 96px; height: 96px; top: var(--s4); } }
+
+/* Phones and small screens */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media screen and (max-width: 720px) {
+  .stats { grid-template-columns: repeat(3, 1fr); margin-top: var(--s7); }
+  .stats div, .stats div + div { padding: var(--s4) var(--s2) 0 0; border: 0; }
+  .stats dt { font-size: var(--t12); }
+  .term { height: 320px; }
+  .term-try { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .term-try button { flex: none; }
+  .skill-groups { gap: var(--s6); }
+  .group { padding: 0; border: 0; }
+  .group h3 { margin-bottom: var(--s3); }
+  .feature { padding: var(--s5) var(--s4); }
+}
+@media screen and (max-width: 480px) {
+  .mark { display: none; }
+  .bar { gap: var(--s2); }
+  .bar nav { flex: 1; margin: 0; gap: 0; justify-content: space-between; }
+  main, .foot { padding-left: var(--s4); padding-right: var(--s4); }
+}
+/* Sideways phones: the header scrolls away so it does not eat the screen. */
+@media screen and (max-height: 500px) {
+  .bar { position: static; }
+  .hero { padding-top: var(--s5); }
+  html { scroll-padding-top: var(--s4); }
+}
+/* Fingers need 44px targets, and iOS zooms into inputs under 16px. */
+@media (pointer: coarse) {
+  .bar nav a, .link, .links a, h3 a, .more li > a, .contact .big { display: inline-flex; align-items: center; gap: var(--s1); min-height: 44px; }
+  .mark { line-height: 44px; }
+  .bar nav a { min-width: 44px; justify-content: center; }
+  .bar nav a::after { bottom: 8px; }
+  .button, .ghost, .chips button, .term-try button { min-height: 44px; }
+  .button { display: inline-flex; align-items: center; }
+  .term-in { align-items: center; }
+  .term-in input { font-size: 16px; min-height: 44px; }
+  .links { margin-top: var(--s2); flex-wrap: wrap; align-items: center; }
+}
