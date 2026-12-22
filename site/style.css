@@ -74,6 +74,7 @@ button, .button {
 }
 .ghost { background: none; color: var(--text); border: 1px solid var(--line); }
 .ghost:hover { border-color: var(--muted); }
+a.ghost { display: inline-flex; align-items: center; text-decoration: none; }
 .button { display: inline-block; background: var(--text); color: var(--bg); text-decoration: none; border: 1px solid var(--text); }
 .button:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 
@@ -135,7 +136,7 @@ main { max-width: var(--width); margin: 0 auto; padding: 0 var(--s5); }
 @keyframes fadein { from { opacity: 0; transform: translateY(4px); } }
 
 .stats {
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(2, 1fr);
   margin-top: var(--s8); border-top: 1px solid var(--line);
 }
 .stats div { padding: var(--s5) var(--s5) 0 0; }
@@ -387,7 +388,7 @@ body:has(.lost)::after { display: none; }
 /* Phones and small screens */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media screen and (max-width: 720px) {
-  .stats { grid-template-columns: repeat(3, 1fr); margin-top: var(--s7); }
+  .stats { grid-template-columns: repeat(2, 1fr); margin-top: var(--s7); }
   .stats div, .stats div + div { padding: var(--s4) var(--s2) 0 0; border: 0; }
   .stats dt { font-size: var(--t12); }
   .term { height: 320px; }

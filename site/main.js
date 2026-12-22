@@ -136,8 +136,6 @@ art.parentElement.addEventListener("pointermove", (e) => {
 })
 art.parentElement.addEventListener("pointerleave", () => { pointer = null })
 
-document.querySelector("[data-print]").addEventListener("click", () => print())
-
 // Copy email.
 for (const btn of document.querySelectorAll("[data-copy]")) {
   btn.addEventListener("click", async () => {

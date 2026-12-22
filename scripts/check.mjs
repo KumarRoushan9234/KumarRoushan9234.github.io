@@ -5,7 +5,7 @@ const dir = new URL("../site/", import.meta.url)
 const read = (f) => readFileSync(new URL(f, dir), "utf8")
 const errors = []
 
-for (const f of ["index.html", "style.css", "main.js", "terminal.js", "favicon.svg", "robots.txt", "sitemap.xml", "llms.txt", "404.html", "og.png"]) {
+for (const f of ["index.html", "style.css", "main.js", "terminal.js", "favicon.svg", "robots.txt", "sitemap.xml", "llms.txt", "404.html", "og.png", "resume.pdf"]) {
   if (!existsSync(new URL(f, dir))) errors.push(`missing site/${f}`)
 }
 

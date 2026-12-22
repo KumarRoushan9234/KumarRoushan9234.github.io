@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Kumar Roushan · Founding Engineer, AI infrastructure</title>
-  <meta name="description" content="Kumar Roushan is the Founding Engineer at KeiroLabs building AI search APIs, agent browsers and MCP servers in Go, TypeScript and Python.">
+  <meta name="description" content="Kumar Roushan is the Founding Engineer at KeiroLabs building AI search APIs, agent browsers and MCP servers, with GTM engineering, SEO and AEO.">
   <link rel="canonical" href="https://kumarroushan9234.github.io/">
   <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
@@ -31,7 +31,7 @@
     "jobTitle": "Founding Engineer",
     "worksFor": { "@type": "Organization", "name": "KeiroLabs", "url": "https://keirolabs.cloud" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bennett University" },
-    "knowsAbout": ["AI search", "Agent browsers", "Model Context Protocol", "Backend engineering", "Go", "TypeScript", "Python", "SEO", "Answer engine optimization"],
+    "knowsAbout": ["AI search", "Agent browsers", "Model Context Protocol", "Backend engineering", "Go", "TypeScript", "Python", "GTM engineering", "SEO", "Answer engine optimization"],
     "sameAs": [
       "https://github.com/KumarRoushan9234",
       "https://www.linkedin.com/in/kumar-roushan-9870b425b/",
@@ -53,7 +53,7 @@
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button class="ghost" type="button" data-print>Resume</button>
+    <a class="ghost" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
   </header>
 
   <main id="top">
@@ -67,7 +67,7 @@
       <div class="hero-grid">
         <div class="intro">
           <p class="lead">Engineer building <em>AI search</em>, browsers agents can drive, and the <em>MCP servers</em> that connect them.</p>
-          <p class="meta"><span class="dot" aria-hidden="true"></span>Founding Engineer at KeiroLabs · Noida / Remote</p>
+          <p class="meta"><span class="dot" aria-hidden="true"></span>Founding Engineer at KeiroLabs · GTM engineering · Noida / Remote</p>
           <p class="print-only contact-line">roushan9234620012@gmail.com · kumarroushan9234.github.io · github.com/KumarRoushan9234 · linkedin.com/in/kumar-roushan-9870b425b</p>
           <div class="actions">
             <a class="button" href="mailto:roushan9234620012@gmail.com?subject=Hi%20Kumar">Email me</a>
@@ -92,8 +92,7 @@
       </div>
 
       <dl class="stats">
-        <div><dt>Users on the platform I build</dt><dd data-count="1500">1500</dd></div>
-        <div><dt>API requests a day</dt><dd data-count="105" data-suffix="k+">105k+</dd></div>
+        <div><dt>API requests a day</dt><dd data-count="150" data-suffix="k+">150k+</dd></div>
         <div><dt>Open source products shipped</dt><dd data-count="5">5</dd></div>
       </dl>
     </section>
@@ -103,16 +102,17 @@
     <section id="work" class="section reveal">
       <h2>Work</h2>
       <ol class="roles">
-        <li data-name="KeiroLabs" data-tags="node ts redis mongodb nextjs mcp docker seo aeo rest docs ops llm">
+        <li data-name="KeiroLabs" data-tags="node ts redis mongodb nextjs mcp indexing crawling embeddings docker seo aeo gtm onboarding rest docs ops llm">
           <div class="when">Jun 2026 — Now</div>
           <div>
             <h3>Founding Engineer <span>· <a href="https://keirolabs.cloud">KeiroLabs ↗</a></span></h3>
-            <p class="stack">Node.js · Redis · MongoDB · Next.js · MCP</p>
+            <p class="stack">Node.js · Express · MongoDB · Redis · Next.js · MCP · Web crawling · Embeddings</p>
             <ul>
-              <li>Build and run the search, extraction and research APIs behind a platform serving 1,500 users and 105,000+ requests a day, with Redis caching and rate limiting.</li>
+              <li>Work on KeiroLabs' own web index: crawling, page extraction, chunking, embeddings and ranked, cited results with freshness timestamps.</li>
+              <li>Build and run the search, extraction and research APIs behind a platform handling 150,000+ requests a day, with Redis caching and rate limiting.</li>
               <li>Shipped the MCP server that lets Claude and other agents call KeiroLabs search and extraction directly.</li>
               <li>Implemented billing on a credits ledger with plan upgrades, downgrades and org wallets, and moved the admin app to Next.js.</li>
-              <li>Ran product operations: deployments, uptime monitoring, security fixes, docs, onboarding, and SEO and AEO for the website.</li>
+              <li>Handle GTM engineering and product operations: deployments, uptime monitoring, security fixes, docs, onboarding, and SEO and AEO for the website.</li>
             </ul>
           </div>
         </li>
@@ -155,11 +155,12 @@
     <section id="projects" class="section reveal">
       <h2>Projects</h2>
 
-      <article class="feature" data-name="Keiroid" data-tags="js ts chromium mcp python">
+      <article class="feature" data-name="Keiroid" data-tags="js ts chromium electron mcp python">
         <div>
           <h3><a href="https://kumarroushan9234.github.io/Keiroid/">Keiroid ↗</a></h3>
-          <p>An open source Chromium browser that Claude Code, Cursor and any MCP client can drive. Ad and tracker blocking, private search, and sign-ins and CAPTCHAs stay with you. About 13× fewer tokens than Playwright MCP on a long page in a scripted benchmark.</p>
-          <p class="stack">JavaScript · Chromium · MCP</p>
+          <p>A browser you use every day, where AI agents such as Claude Code, Cursor and Codex work in tabs of their own. Its MCP server lets them read, click, type and take screenshots.</p>
+          <p>Agents get a separate profile and per-site rules, hidden text is stripped, and sign-ins and CAPTCHAs come back to you. About 13× fewer tokens than Playwright MCP on a long page in a scripted benchmark.</p>
+          <p class="stack">JavaScript · Electron · Chromium · MCP</p>
           <p class="links"><a href="https://github.com/KumarRoushan9234/Keiroid">Code</a><a href="https://github.com/KumarRoushan9234/Keiroid/releases/latest">Download</a></p>
         </div>
 <pre class="diagram" aria-hidden="true">  claude · cursor · codex
@@ -173,10 +174,11 @@
    (their own)  (stay put)</pre>
       </article>
 
-      <article class="feature" data-name="OSS-Railway" data-tags="go ts docker caddy sqlite mcp actions">
+      <article class="feature" data-name="OSS-Railway" data-tags="go ts docker caddy sqlite mysql postgres cloudflare mcp actions">
         <div>
           <h3><a href="https://kumarroushan9234.github.io/OSS-Railway/">OSS-Railway ↗</a></h3>
-          <p>Deploy apps and databases on your own server, the way you would on Railway. One install command, then push-to-deploy, one-click databases, automatic HTTPS, backups, pull request previews and a 35-tool MCP endpoint for agents.</p>
+          <p>Deploy apps and databases on your own server, the way you would on Railway. One command turns a Linux server into a deployment platform: a single Go binary that builds from Git with no Dockerfile.</p>
+          <p>Health-gated deploys, rollback, pull request previews, automatic HTTPS, database backups with restore tests and a 37-tool MCP endpoint for agents.</p>
           <p class="stack">Go · TypeScript · Rust · Docker · Caddy · SQLite</p>
           <p class="links"><a href="https://github.com/KumarRoushan9234/OSS-Railway">Code</a><a href="https://kumarroushan9234.github.io/OSS-Railway/">Docs</a></p>
         </div>
@@ -255,6 +257,7 @@
             <li><button type="button" data-skill="fastapi">FastAPI</button></li>
             <li><button type="button" data-skill="nextjs">Next.js</button></li>
             <li><button type="button" data-skill="react">React</button></li>
+            <li><button type="button" data-skill="electron">Electron</button></li>
             <li><button type="button" data-skill="rest">REST APIs</button></li>
           </ul>
         </div>
@@ -265,6 +268,9 @@
             <li><button type="button" data-skill="chromium">Agent browsers</button></li>
             <li><button type="button" data-skill="llm">LLM APIs</button></li>
             <li><button type="button" data-skill="rag">RAG</button></li>
+            <li><button type="button" data-skill="indexing">Web indexing</button></li>
+            <li><button type="button" data-skill="crawling">Crawling</button></li>
+            <li><button type="button" data-skill="embeddings">Embeddings</button></li>
             <li><button type="button" data-skill="ollama">Ollama</button></li>
           </ul>
         </div>
@@ -273,17 +279,22 @@
           <ul class="chips">
             <li><button type="button" data-skill="mongodb">MongoDB</button></li>
             <li><button type="button" data-skill="redis">Redis</button></li>
+            <li><button type="button" data-skill="postgres">PostgreSQL</button></li>
+            <li><button type="button" data-skill="mysql">MySQL</button></li>
             <li><button type="button" data-skill="sqlite">SQLite</button></li>
             <li><button type="button" data-skill="docker">Docker</button></li>
             <li><button type="button" data-skill="aws">AWS</button></li>
             <li><button type="button" data-skill="nginx">Nginx</button></li>
             <li><button type="button" data-skill="caddy">Caddy</button></li>
+            <li><button type="button" data-skill="cloudflare">Cloudflare</button></li>
             <li><button type="button" data-skill="actions">GitHub Actions</button></li>
           </ul>
         </div>
         <div class="group">
-          <h3>Product &amp; growth</h3>
+          <h3>GTM &amp; growth</h3>
           <ul class="chips">
+            <li><button type="button" data-skill="gtm">GTM engineering</button></li>
+            <li><button type="button" data-skill="onboarding">Developer onboarding</button></li>
             <li><button type="button" data-skill="seo">SEO</button></li>
             <li><button type="button" data-skill="aeo">AEO</button></li>
             <li><button type="button" data-skill="docs">Technical docs</button></li>

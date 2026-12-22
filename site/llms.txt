@@ -3,7 +3,7 @@
 > Founding Engineer at KeiroLabs building AI search APIs, agent browsers and MCP servers. Works in Go, TypeScript and Python. B.Tech in Computer Science, Bennett University, 2026.
 
 ## Work
-- KeiroLabs, Founding Engineer (Jun 2026 - now): search, extraction and research APIs for a platform with 1,500 users and 105,000+ requests a day; an MCP server; billing on a credits ledger; SEO and AEO for the website.
+- KeiroLabs, Founding Engineer (Jun 2026 - now): search, extraction and research APIs for a platform handling 150,000+ requests a day, built on its own web index (crawling, extraction, chunking, embeddings, ranked retrieval); an MCP server; billing on a credits ledger; GTM engineering, SEO and AEO for the website, developer onboarding.
 - Metabees, Production Engineering Intern (Aug 2025 - Jun 2026): production microservices, CI/CD with GitHub Actions, AWS EC2, Nginx.
 - Knowledge Chakra, Tech Intern (May - Jul 2025): React and MongoDB portals, AI resume parsing.
 - IITI DRISHTI CPS Foundation, Project Intern, GenAI (Jan - Jul 2024): REST APIs and LLM workflows.
@@ -18,3 +18,4 @@
 - [GitHub](https://github.com/KumarRoushan9234)
 - [LinkedIn](https://www.linkedin.com/in/kumar-roushan-9870b425b/)
 - [Website](https://kumarroushan9234.github.io/)
+- [Resume (PDF)](https://kumarroushan9234.github.io/resume.pdf)

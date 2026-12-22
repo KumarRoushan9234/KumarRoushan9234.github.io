@@ -1,0 +1,150 @@
+%-------------------------
+% Resume in Latex - Kumar Roushan
+% Based off of: sb2nov/resume (MIT)
+%-------------------------
+\documentclass[letterpaper,11pt]{article}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\input{glyphtounicode}
+\hypersetup{pdftitle={Kumar Roushan - Resume}, pdfauthor={Kumar Roushan}, pdfnewwindow=true}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.7in}
+\addtolength{\evensidemargin}{-0.7in}
+\addtolength{\textwidth}{1.4in}
+\addtolength{\topmargin}{-0.8in}
+\addtolength{\textheight}{1.6in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{\vspace{-5pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-3pt}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-3pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \small #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-6pt}}
+
+\begin{document}
+\begin{center}
+    \textbf{\Huge \scshape Kumar Roushan} \\ \vspace{2pt}
+    \small
+    \href{mailto:roushan9234620012@gmail.com}{\underline{roushan9234620012@gmail.com}} $|$
+    \href{https://kumarroushan9234.github.io}{\underline{\faLink\ Portfolio}} $|$
+    \href{https://www.linkedin.com/in/kumar-roushan-9870b425b}{\underline{\faLinkedin\ LinkedIn}} $|$
+    \href{https://github.com/KumarRoushan9234}{\underline{\faGithub\ GitHub}}
+\end{center}
+
+\section{Summary}
+  \small{Founding Engineer at KeiroLabs who builds and runs AI search infrastructure end to end: its own web index, REST APIs and an MCP server handling \textbf{150,000+ requests a day}. Brings GTM engineering too (SEO/AEO, onboarding, integrations) and builds open source tools such as Keiroid, a browser for AI agents.}
+
+\vspace{-4pt}
+\section{Technical Skills}
+  \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+      \textbf{Languages}{: Go, TypeScript, JavaScript, Python, SQL, C++} \\
+      \textbf{Backend \& APIs}{: Node.js, Express.js, FastAPI, Flask, REST API design, WebSockets, Microservices} \\
+      \textbf{Frontend \& Desktop}{: React.js, Next.js, HTML, CSS, Electron} \\
+      \textbf{AI \& Agents}{: MCP servers, agent tooling, LLM APIs, RAG, hybrid search, Ollama, browser automation} \\
+      \textbf{Search \& Indexing}{: Web crawling, content extraction, chunking, vector embeddings, ranked and cited retrieval} \\
+      \textbf{Databases}{: PostgreSQL, MongoDB, Redis, MySQL, SQLite} \\
+      \textbf{Cloud \& DevOps}{: AWS (EC2, S3), Docker, Linux, Nginx, Caddy, Cloudflare, GitHub Actions CI/CD} \\
+      \textbf{GTM Engineering}{: SEO and answer engine optimisation, developer onboarding, API/MCP integrations, technical content} \\
+      \textbf{CS Fundamentals}{: Data Structures \& Algorithms, OOP, Operating Systems, DBMS, System Design}
+    }}
+  \end{itemize}
+
+\vfill
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading{KeiroLabs\ \href{https://keirolabs.cloud}{\faLink}}{June 2026 -- Present}{Founding Engineer $|$ Node.js, Express, MongoDB, Redis, Next.js, MCP, Web Crawling, Embeddings}{Remote}
+      \resumeItemListStart
+        \resumeItem{Build REST APIs for search, extraction and research, handling \textbf{150,000+ requests a day}}
+        \resumeItem{Work on KeiroLabs' own web index: crawling, extraction, chunking, embeddings and ranked retrieval}
+        \resumeItem{Shipped the MCP server that exposes search, research, page-read and site-map tools to AI agents}
+        \resumeItem{Implemented ledger-based credit billing: plan upgrades, downgrades and shared organisation wallets}
+        \resumeItem{Added Redis caching, rate limiting, uptime monitoring and security fixes across production services}
+        \resumeItem{Migrated the admin app to Next.js; own deployments, API docs, onboarding and SEO/AEO}
+      \resumeItemListEnd
+\vspace{3pt}\vfill
+    \resumeSubheading{Metabees}{August 2025 -- June 2026}{Production Engineering Intern $|$ Next.js, Node.js, AWS, Nginx}{Bengaluru, India}
+      \resumeItemListStart
+        \resumeItem{Built Node.js REST microservices for multi-tenant CRM and fintech SaaS products in production}
+        \resumeItem{Automated CI/CD with GitHub Actions to AWS EC2 behind an Nginx reverse proxy with SSL termination}
+        \resumeItem{Traced API and service failures to root cause and shipped fixes without downtime}
+      \resumeItemListEnd
+\vspace{3pt}\vfill
+    \resumeSubheading{Knowledge Chakra}{May 2025 -- July 2025}{Tech Intern $|$ React.js, MongoDB, Node.js}{Remote}
+      \resumeItemListStart
+        \resumeItem{Built education and job portals with an automated AI resume-parsing pipeline for candidate screening}
+      \resumeItemListEnd
+\vspace{3pt}\vfill
+    \resumeSubheading{IITI DRISHTI CPS Foundation}{January 2024 -- July 2024}{Project Intern, Web \& GenAI $|$ Flask, Express.js, React.js}{}
+      \resumeItemListStart
+        \resumeItem{Built REST APIs and LLM workflows with a React front end for an AI-powered education platform}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\vfill
+\section{Open Source Projects}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading{\textbf{Keiroid} $|$ \emph{Electron, Chromium, MCP}}{\href{https://kumarroushan9234.github.io/Keiroid/}{\faLink}\quad \href{https://github.com/KumarRoushan9234/Keiroid}{\underline{\faGithub\ GitHub}}}
+      \resumeItemListStart
+        \resumeItem{A daily-use browser where AI agents (Claude Code, Cursor, Codex) work in tabs of their own}
+        \resumeItem{Ships an MCP server to navigate, read, click, type and screenshot, with a window or headless}
+        \resumeItem{Safety model: separate agent profile, per-site rules, hidden-text stripping, human sign-in handoff}
+        \resumeItem{About \textbf{13$\times$} fewer tokens than Playwright MCP on a long page in a scripted benchmark}
+      \resumeItemListEnd
+\vspace{3pt}\vfill
+    \resumeProjectHeading{\textbf{OSS Railway} $|$ \emph{Go, TypeScript, Docker, Caddy, SQLite}}{\href{https://kumarroushan9234.github.io/OSS-Railway/}{\faLink}\quad \href{https://github.com/KumarRoushan9234/OSS-Railway}{\underline{\faGithub\ GitHub}}}
+      \resumeItemListStart
+        \resumeItem{Self-hosted Railway alternative: one command turns a Linux server into a deployment platform}
+        \resumeItem{Single Go binary with SQLite state; builds from Git with no Dockerfile, or runs any Docker image}
+        \resumeItem{Health-gated deploys, one-click rollback, PR previews, automatic HTTPS, live logs and metrics}
+        \resumeItem{One-click databases with S3/R2 backups and restore tests; 37-tool MCP endpoint for AI agents}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\vfill
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading{Bennett University (CGPA: 8.43)}{Greater Noida, UP}
+      {Bachelor of Technology (Computer Science Engineering)}{August 2022 -- July 2026}
+  \resumeSubHeadingListEnd
+
+\vfill
+\section{Achievements}
+  \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{\textbf{National Finalist}, Smart India Hackathon 2024 $|$ \textbf{2nd Place}, Engineering Project Showcase 2023, Bennett University}}
+  \end{itemize}
+
+\end{document}
