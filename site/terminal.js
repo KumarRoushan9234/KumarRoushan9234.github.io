@@ -70,7 +70,6 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches
 const history = []
 let back = 0
 let demo = true
-let onScreen = false
 let interrupted = false
 let queue = Promise.resolve()
 
@@ -211,19 +210,12 @@ out.addEventListener("click", () => {
 
 term.addEventListener("click", takeOver)
 
-// Demo loops while the terminal is on screen and nobody has touched it.
-new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting }).observe(term)
-
+// A short introduction once, then the terminal waits for the visitor.
 async function play() {
-  if (still) { for (const cmd of ["whoami", "now"]) await enqueue(cmd, true); return }
-  const script = ["whoami", "now", "deploy", "projects", "donut", "stack"]
   out.setAttribute("aria-live", "off")
-  await sleep(900)
-  for (let i = 0; demo; ) {
-    if (!onScreen || document.hidden) { await sleep(500); continue }
-    out.textContent = ""
-    await enqueue(script[i++ % script.length], true)
-    await sleep(2600)
+  for (const cmd of ["whoami", "now"]) {
+    if (!demo) return
+    await enqueue(cmd, false)
   }
 }
 play()

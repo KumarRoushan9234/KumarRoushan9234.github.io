@@ -1,4 +1,4 @@
-// Real logos on the skill chips, tech lines and running strip, plus a 3D sphere of them.
+// Real logos on the skill chips, tech lines, tool strip and footer.
 {
 const SVG = "http://www.w3.org/2000/svg"
 // Lower-case name as written on the page → [logo, brand colour]. No colour means it follows the text.
@@ -51,66 +51,17 @@ for (const line of document.querySelectorAll(".stack")) {
   }
 }
 
-// Sphere: each skill that has a logo gets a point; drag to spin, hover a chip to bring it forward.
-const sphere = document.querySelector(".sphere")
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches
-const items = []
-for (const chip of document.querySelectorAll("[data-skill]")) {
-  const svg = chip.querySelector(".logo")
-  if (!svg) continue
-  const node = document.createElement("span")
-  node.append(svg.cloneNode(true))
-  sphere.append(node)
-  items.push({ node, skill: chip.dataset.skill })
-  const lift = (on) => () => node.classList.toggle("up", on)
-  chip.addEventListener("pointerenter", lift(true))
-  chip.addEventListener("pointerleave", lift(false))
+// Footer links: real brand marks, and a page icon for the resume.
+for (const slot of document.querySelectorAll("[data-logo]")) {
+  const name = slot.dataset.logo
+  const svg = document.createElementNS(SVG, "svg")
+  svg.setAttribute("viewBox", "0 0 24 24")
+  svg.setAttribute("class", "logo")
+  svg.setAttribute("aria-hidden", "true")
+  svg.setAttribute("fill", "currentColor")
+  const path = document.createElementNS(SVG, "path")
+  path.setAttribute("d", LOGOS[name] || "M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8.5 12v1.8h9V12zm0 4v1.8h9V16z")
+  svg.append(path)
+  slot.append(svg)
 }
-items.forEach((item, i) => {
-  const y = 1 - (2 * (i + 0.5)) / items.length
-  const r = Math.sqrt(1 - y * y)
-  const a = i * Math.PI * (3 - Math.sqrt(5))
-  item.p = [Math.cos(a) * r, y, Math.sin(a) * r]
-})
-
-let spin = 0.6, tilt = -0.25, drag = null, shown = false, last = 0
-
-function place() {
-  const R = sphere.clientWidth / 2 - 24
-  for (const { node, p: [x, y, z] } of items) {
-    const x1 = x * Math.cos(spin) - z * Math.sin(spin)
-    const z1 = x * Math.sin(spin) + z * Math.cos(spin)
-    const y1 = y * Math.cos(tilt) - z1 * Math.sin(tilt)
-    const z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt)
-    const depth = (1 - z2) / 2 // 1 at the front, 0 at the back
-    node.style.transform = `translate(-50%, -50%) translate(${x1 * R}px, ${y1 * R}px) scale(${0.6 + depth * 0.65})`
-    node.style.opacity = 0.25 + depth * 0.75
-    node.style.zIndex = Math.round(depth * 100)
-  }
-}
-
-function turn(now) {
-  if (!shown) return
-  if (!drag) spin += Math.min(50, now - last) * 0.00035
-  last = now
-  place()
-  requestAnimationFrame(turn)
-}
-
-sphere.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; sphere.setPointerCapture(e.pointerId) })
-sphere.addEventListener("pointermove", (e) => {
-  if (!drag) return
-  spin -= (e.clientX - drag[0]) * 0.01
-  tilt = Math.max(-1.2, Math.min(1.2, tilt - (e.clientY - drag[1]) * 0.01))
-  drag = [e.clientX, e.clientY]
-  place()
-})
-for (const type of ["pointerup", "pointercancel"]) sphere.addEventListener(type, () => { drag = null })
-
-new ResizeObserver(place).observe(sphere)
-new IntersectionObserver(([entry]) => {
-  const was = shown
-  shown = entry.isIntersecting && !still
-  if (shown && !was) requestAnimationFrame(turn)
-}).observe(sphere)
 }

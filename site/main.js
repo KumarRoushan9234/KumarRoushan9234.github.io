@@ -1,4 +1,4 @@
-// Hero: the name drawn as an ASCII field that settles on load and ripples under the pointer.
+// Hero: the name drawn in characters. It is drawn once and only redrawn when the width changes.
 const FONT = {
   K: ["1...1", "1..1.", "1.1..", "11...", "1.1..", "1..1.", "1...1"],
   U: ["1...1", "1...1", "1...1", "1...1", "1...1", "1...1", ".111."],
@@ -11,17 +11,11 @@ const FONT = {
   N: ["1...1", "11..1", "1.1.1", "1.1.1", "1..11", "1...1", "1...1"],
   " ": [".....", ".....", ".....", ".....", ".....", ".....", "....."],
 }
-const DENSE = "####@%8"
-const SCRAMBLE = "!<>-_\\/[]{}=+*^?#"
-const FIELD = " ..::-"
-const PAD_ROWS = 2
+const PAD_ROWS = 1
 
 const art = document.querySelector(".art")
-const fieldEl = art.querySelector(".field")
 const nameEl = art.querySelector(".name")
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches
-
-let grid, cols, rows, settleAt, glyph, start, pointer = null, visible = true, timer = 0
 
 function bitmap(lines) {
   // Each pixel is two characters wide so cells come out close to square.
@@ -38,103 +32,33 @@ function bitmap(lines) {
   return out.map((r) => r.padEnd(width, "."))
 }
 
-function layout() {
-  const narrow = art.clientWidth < 900
-  const lit = bitmap(narrow ? ["KUMAR", "ROUSHAN"] : ["KUMAR ROUSHAN"])
-  cols = lit[0].length
-  rows = lit.length + PAD_ROWS * 2
-  grid = Array.from({ length: rows }, (_, r) => lit[r - PAD_ROWS] || "".padEnd(cols, "."))
-  settleAt = grid.map((row) => [...row].map((_, c) => c * 6 + Math.random() * 380))
-  glyph = grid.map((row) => [...row].map(() => DENSE[(Math.random() * DENSE.length) | 0]))
+function draw() {
+  const lit = bitmap(art.clientWidth < 900 ? ["KUMAR", "ROUSHAN"] : ["KUMAR ROUSHAN"])
+  const pad = "".padEnd(lit[0].length, ".")
+  const grid = [...Array(PAD_ROWS).fill(pad), ...lit, ...Array(PAD_ROWS).fill(pad)]
+  nameEl.textContent = grid.map((row) => row.replace(/\./g, " ").replace(/1/g, "#")).join("\n")
 
   // Size the font so one row of the grid fills the width exactly (measured, since small sizes round).
   const probe = document.createElement("span")
-  probe.textContent = "0".repeat(cols)
-  nameEl.textContent = ""
+  probe.textContent = "0".repeat(lit[0].length)
   nameEl.append(probe)
   let size = 10
   for (let i = 0; i < 3; i++) {
     nameEl.style.fontSize = size + "px"
-    size *= art.clientWidth / probe.offsetWidth // offsetWidth ignores the 3D sway
+    size *= art.clientWidth / probe.getBoundingClientRect().width
   }
   probe.remove()
-  size = Math.floor(size * 100) / 100
-  for (const el of [fieldEl, nameEl]) el.style.fontSize = size + "px"
-  art.style.height = rows * size + "px"
+  nameEl.style.fontSize = Math.floor(size * 100) / 100 + "px"
 }
 
-function frame(now) {
-  const t = (now - start) / 1000
-  let field = ""
-  let name = ""
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const on = grid[r][c] === "1"
-      const dx = pointer ? (c - pointer.c) / 2 : 99
-      const dy = pointer ? r - pointer.r : 99
-      const d = Math.hypot(dx, dy)
-      const ripple = pointer && d < 12 ? Math.cos(d * 0.9 - t * 8) * (1 - d / 12) : 0
-      if (on) {
-        field += " "
-        const ms = now - start
-        if (ms < settleAt[r][c]) {
-          name += SCRAMBLE[(Math.random() * SCRAMBLE.length) | 0]
-        } else {
-          if (Math.random() < 0.004) glyph[r][c] = DENSE[(Math.random() * DENSE.length) | 0]
-          name += ripple > 0.35 ? `<b class="hot">${glyph[r][c]}</b>` : glyph[r][c]
-        }
-      } else {
-        name += " "
-        const v = Math.sin(c * 0.07 + t * 0.9) + Math.sin(r * 0.5 - t * 0.6 + c * 0.02) + ripple * 2.2
-        const i = Math.max(0, Math.min(FIELD.length - 1, Math.floor((v - 0.1) * 2)))
-        field += FIELD[i]
-      }
-    }
-    field += "\n"
-    name += "\n"
-  }
-  fieldEl.textContent = field
-  nameEl.innerHTML = name
-}
-
-function loop(now) {
-  if (!visible || document.hidden) return
-  frame(now)
-  timer = setTimeout(() => requestAnimationFrame(loop), 50)
-}
-
-function run() {
-  clearTimeout(timer)
-  if (still) {
-    start = -1e6
-    frame(0)
-    return
-  }
-  requestAnimationFrame(loop)
-}
-
-layout()
-start = performance.now()
-run()
-
-let resizeTimer
+draw()
+let width = art.clientWidth, resizeTimer
 new ResizeObserver(() => {
+  if (art.clientWidth === width) return
+  width = art.clientWidth
   clearTimeout(resizeTimer)
-  resizeTimer = setTimeout(() => { layout(); run() }, 120)
+  resizeTimer = setTimeout(draw, 120)
 }).observe(art)
-
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting
-  if (visible) run()
-}).observe(art)
-
-document.addEventListener("visibilitychange", () => { if (!document.hidden) run() })
-
-art.parentElement.addEventListener("pointermove", (e) => {
-  const box = art.getBoundingClientRect()
-  pointer = { c: ((e.clientX - box.left) / box.width) * cols, r: ((e.clientY - box.top) / box.height) * rows }
-})
-art.parentElement.addEventListener("pointerleave", () => { pointer = null })
 
 // Copy email.
 for (const btn of document.querySelectorAll("[data-copy]")) {
@@ -205,14 +129,6 @@ if (!still) {
   for (const el of document.querySelectorAll(".reveal")) reveal.observe(el)
 }
 
-for (const card of document.querySelectorAll(".feature, .term")) {
-  card.addEventListener("pointermove", (e) => {
-    const box = card.getBoundingClientRect()
-    card.style.setProperty("--x", `${e.clientX - box.left}px`)
-    card.style.setProperty("--y", `${e.clientY - box.top}px`)
-  })
-}
-
 const navLinks = [...document.querySelectorAll(".bar nav a")]
 const spy = new IntersectionObserver((entries) => {
   for (const entry of entries) {
@@ -230,76 +146,3 @@ addEventListener("scroll", () => {
   if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return
   for (const a of navLinks) a.classList.toggle("here", a === navLinks.at(-1))
 }, { passive: true })
-
-// Project cards lean toward the mouse.
-if (!still) {
-  for (const card of document.querySelectorAll(".feature")) {
-    card.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return
-      const box = card.getBoundingClientRect()
-      const x = (e.clientX - box.left) / box.width - 0.5
-      const y = (e.clientY - box.top) / box.height - 0.5
-      card.style.rotate = `${-y} ${x} 0 ${Math.hypot(x, y) * 5}deg`
-    })
-    card.addEventListener("pointerleave", () => { card.style.rotate = "none" })
-  }
-}
-
-// Globe: points on a sphere, joined to their neighbours, turning slowly in perspective.
-{
-  const canvas = document.querySelector(".globe")
-  const ctx = canvas.getContext("2d")
-  const COUNT = 160
-  const points = Array.from({ length: COUNT }, (_, i) => {
-    const y = 1 - (2 * (i + 0.5)) / COUNT
-    const r = Math.sqrt(1 - y * y)
-    const a = i * Math.PI * (3 - Math.sqrt(5))
-    return [Math.cos(a) * r, y, Math.sin(a) * r]
-  })
-  const links = []
-  points.forEach((p, i) => {
-    for (let j = i + 1; j < COUNT; j++) {
-      if (Math.hypot(p[0] - points[j][0], p[1] - points[j][1], p[2] - points[j][2]) < 0.34) links.push([i, j])
-    }
-  })
-  let shown = false
-
-  function draw(now) {
-    const size = canvas.clientWidth
-    const dpr = Math.min(2, devicePixelRatio)
-    if (canvas.width !== Math.round(size * dpr)) canvas.width = canvas.height = Math.round(size * dpr)
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    ctx.clearRect(0, 0, size, size)
-    const a = now / 5000, tilt = 0.4
-    const flat = points.map(([x, y, z]) => {
-      const x1 = x * Math.cos(a) - z * Math.sin(a)
-      const z1 = x * Math.sin(a) + z * Math.cos(a)
-      const y1 = y * Math.cos(tilt) - z1 * Math.sin(tilt)
-      const z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt)
-      const k = 3 / (3 + z2)
-      return [size / 2 + x1 * k * size * 0.34, size / 2 + y1 * k * size * 0.34, (1 - z2) / 2]
-    })
-    const style = getComputedStyle(canvas)
-    ctx.strokeStyle = ctx.fillStyle = style.getPropertyValue("--accent")
-    for (const [i, j] of links) {
-      ctx.globalAlpha = 0.05 + 0.3 * flat[i][2]
-      ctx.beginPath()
-      ctx.moveTo(flat[i][0], flat[i][1])
-      ctx.lineTo(flat[j][0], flat[j][1])
-      ctx.stroke()
-    }
-    for (const [x, y, near] of flat) {
-      ctx.globalAlpha = 0.2 + 0.8 * near
-      ctx.beginPath()
-      ctx.arc(x, y, 0.6 + near * 1.6, 0, Math.PI * 2)
-      ctx.fill()
-    }
-    if (shown && !still) requestAnimationFrame(draw)
-  }
-
-  new IntersectionObserver(([entry]) => {
-    const was = shown
-    shown = entry.isIntersecting
-    if (shown && !was) requestAnimationFrame(draw)
-  }).observe(canvas)
-}
