@@ -44,8 +44,8 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 em { font-style: normal; color: var(--accent); }
 
 .skip { position: absolute; left: -999px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { left: var(--s4); top: var(--s4); background: var(--text); color: var(--bg); padding: var(--s2) var(--s3); z-index: 10; }
-.print-only { display: none; }
 
 /* Bar */
 .bar {
@@ -135,16 +135,6 @@ main { max-width: var(--width); margin: 0 auto; padding: 0 var(--s5); }
 .term-try button:hover { color: #e9e5dc; border-color: #f2a93b; }
 @keyframes fadein { from { opacity: 0; transform: translateY(4px); } }
 
-.stats {
-  display: grid; grid-template-columns: repeat(2, 1fr);
-  margin-top: var(--s8); border-top: 1px solid var(--line);
-}
-.stats div { padding: var(--s5) var(--s5) 0 0; }
-.stats div + div { padding-left: var(--s5); border-left: 1px solid var(--line); }
-.stats dt { color: var(--muted); font-size: var(--t14); }
-.stats dd { order: -1; font: 600 var(--t32)/1.25 var(--mono); letter-spacing: -0.02em; }
-.stats div { display: flex; flex-direction: column; }
-
 /* Sections */
 .section { padding: var(--s9) 0; border-top: 1px solid var(--line); }
 .section h2 {
@@ -179,13 +169,6 @@ h3 span { color: var(--muted); font-weight: 400; }
 .feature > * { position: relative; }
 .feature p { margin-top: var(--s3); max-width: 60ch; }
 .feature .stack { margin-top: var(--s4); }
-.diagram { font: var(--t14)/1.35 var(--mono); color: var(--muted); }
-.diagram i { font-style: normal; animation: flow 2.8s ease-in-out infinite; }
-.diagram i:nth-of-type(2) { animation-delay: .35s; }
-.diagram i:nth-of-type(3) { animation-delay: .7s; }
-.diagram i:nth-of-type(4) { animation-delay: 1.05s; }
-.diagram i:nth-of-type(5) { animation-delay: 1.4s; }
-@keyframes flow { 0%, 100% { color: inherit; } 15% { color: var(--accent); text-shadow: 0 0 12px var(--accent); } 40% { color: inherit; } }
 .links { display: flex; gap: var(--s5); margin-top: var(--s4); font-size: var(--t14); }
 
 .more { list-style: none; padding: 0; margin-top: var(--s6); }
@@ -234,7 +217,6 @@ h3 span { color: var(--muted); font-weight: 400; }
 @media (prefers-reduced-motion: no-preference) {
   .hero > :not(.art, .hero-grid), .hero-grid > .intro { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
   .hero-grid > .intro { animation-delay: .4s; }
-  .hero > .stats { animation-delay: .8s; }
   .hero-grid > .term { animation: rise .8s cubic-bezier(.2,.7,.2,1) .6s both; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
@@ -250,7 +232,7 @@ h3 span { color: var(--muted); font-weight: 400; }
 .motion .reveal.in :is(.roles > li, .feature, .more li, .group):nth-child(5) { transition-delay: .32s; }
 .motion .lit .reveal.in [data-tags]:not(.hit) { opacity: .28; }
 @keyframes blink { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .mark span, .dot, .diagram i, .term-out .o { animation: none; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .mark span, .dot, .term-out .o { animation: none; } html { scroll-behavior: auto; } }
 
 /* Scroll-linked motion: a reading bar, and the work timeline drawing itself.
    Browsers without scroll timelines just show the finished line. */
@@ -298,7 +280,6 @@ h3 span { color: var(--muted); font-weight: 400; }
 .globe { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 320px; height: 320px; pointer-events: none; }
 @media (max-width: 960px) { .globe { width: 144px; height: 144px; top: var(--s6); translate: none; } }
 @media (prefers-reduced-motion: reduce) { .marquee > div { animation: none; } }
-@media print { .marquee, .globe { display: none; } }
 
 /* 404 */
 .lost { min-height: 100vh; display: grid; place-content: center; justify-items: start; gap: var(--s5); padding: var(--s5); }
@@ -312,7 +293,7 @@ h3 span { color: var(--muted); font-weight: 400; }
 }
 @media (max-width: 860px) {
   .feature { grid-template-columns: 1fr; }
-  .diagram { font-size: 11px; justify-self: start; }
+  .flow { justify-self: start; }
 }
 @media (max-width: 720px) {
   .bar { gap: var(--s3); padding: var(--s3) var(--s4); }
@@ -325,60 +306,23 @@ h3 span { color: var(--muted); font-weight: 400; }
   .term { height: 340px; font-size: var(--t12); }
   .two { gap: var(--s7); }
   .when { line-height: 1.5; }
-  .stats { grid-template-columns: 1fr; }
-  .stats div, .stats div + div { padding: var(--s4) 0; border-left: 0; border-bottom: 1px solid var(--line); }
-  .stats dd { font-size: var(--t24); }
   .feature { padding: var(--s5); }
 }
 
-/* Print: the page becomes a one-column resume */
+/* Print (and the terminal's `resume`): only the resume sheet. */
+.sheet { display: none; }
 @media print {
-  @page { margin: 10mm 13mm; }
-  :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #444; --line: #ccc; --faint: #999; --accent: #000; }
-  *, *::before { animation: none !important; transition: none !important; }
-  body { font-size: 9pt; line-height: 1.32; }
-  .bar, .art, .actions, .stats, .diagram, .skip, .foot, .contact, .meta, .term { display: none !important; }
-  .reveal, .reveal * { opacity: 1 !important; transform: none !important; }
-  .hero-grid { display: block; }
-  .print-only { display: block; }
-  main { padding: 0; max-width: none; }
-  .hero { padding: 0 0 4pt; }
-  h1 { font-size: 20pt; letter-spacing: -0.02em; }
-  .lead { max-width: none; font-size: 11pt; font-weight: 400; line-height: 1.4; margin-top: 2pt; }
-  .lead em { color: inherit; }
-  .contact-line { font: 9pt var(--mono); color: var(--muted); margin-top: 2pt; }
-  .section { padding: 5pt 0; break-inside: auto; }
-  .section h2 { margin-bottom: 6pt; font-size: 9pt; color: #000; }
-  .section h2::before { content: ""; }
-  h3 { font-size: 11pt; }
-  .roles { gap: 6pt; }
-  .roles > li { display: block; break-inside: avoid; }
-  .when { float: right; font-size: 9pt; line-height: 1.6; }
-  .roles ul { margin-top: 1pt; gap: 0; max-width: none; }
-  .stack { font-size: 8pt; margin-top: 0; }
-  .feature { display: block; padding: 0; border: 0; margin-bottom: 6pt; break-inside: avoid; }
-  .feature p, .feature .stack { margin-top: 1pt; max-width: none; }
-  .links { display: none; }
-  .more { margin-top: 0; }
-  .more li { grid-template-columns: 110px 1fr; padding: 2pt 0; border: 0; }
-  .more li .stack { display: none; }
-  .skill-groups { display: block; }
-  .group { display: grid; grid-template-columns: 120px 1fr; padding: 0; border: 0; }
-  .group h3 { margin: 0; font-size: 8.5pt; line-height: 1.5; letter-spacing: 0; text-transform: none; color: var(--muted); }
-  .chips { display: block; }
-  .chips li { display: inline; }
-  .chips li:not(:last-child)::after { content: ", "; }
-  .chips button { all: unset; font: inherit; }
-  .chips .n { display: none; }
-  .two { gap: 16pt; }
-  a { text-decoration: none; }
+  @page { margin: 0; }
+  html, body { background: #fff; margin: 0; }
+  body > :not(.sheet) { display: none !important; }
+  body::after { display: none !important; }
+  .sheet { display: block; width: 100%; height: 100vh; object-fit: contain; object-position: top; }
 }
 
 /* Where a skill was used */
 .used { min-height: 24px; margin-top: var(--s5); color: var(--muted); font: var(--t14) var(--mono); }
 .used b { color: var(--text); font-weight: 500; }
 .used b + b::before { content: " · "; color: var(--faint); }
-@media print { .used, .roles::before, .roles > li::before { display: none; } }
 
 /* The 404 page cannot scroll, so no reading bar. */
 body:has(.lost)::after { display: none; }
@@ -388,9 +332,6 @@ body:has(.lost)::after { display: none; }
 /* Phones and small screens */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media screen and (max-width: 720px) {
-  .stats { grid-template-columns: repeat(2, 1fr); margin-top: var(--s7); }
-  .stats div, .stats div + div { padding: var(--s4) var(--s2) 0 0; border: 0; }
-  .stats dt { font-size: var(--t12); }
   .term { height: 320px; }
   .term-try { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .term-try button { flex: none; }
@@ -423,3 +364,46 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .term-in input { font-size: 16px; min-height: 44px; }
   .links { margin-top: var(--s2); flex-wrap: wrap; align-items: center; }
 }
+
+/* Logos */
+.logo { width: 16px; height: 16px; flex: none; }
+.tech { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
+.tech span { display: inline-flex; align-items: center; gap: 6px; }
+.tech .logo { width: 14px; height: 14px; }
+.marquee li { display: inline-flex; align-items: center; gap: var(--s2); }
+.marquee li.has-logo::before { content: none; }
+.chips button.on .logo { fill: currentColor; }
+
+/* Skills: cards that lift in 3D, and the logo sphere */
+.group { background: linear-gradient(160deg, var(--surface), transparent 70%); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .motion .reveal.in .group:hover { transform: perspective(900px) translateY(-4px) rotateX(3deg); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+}
+.sphere { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1; justify-self: center; align-self: center; cursor: grab; touch-action: pan-y; user-select: none; }
+.sphere:active { cursor: grabbing; }
+.sphere::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); }
+.sphere span { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); }
+.sphere .logo { width: 22px; height: 22px; }
+.sphere span.up { border-color: var(--accent); box-shadow: 0 0 20px var(--accent); opacity: 1 !important; z-index: 200 !important; }
+@media screen and (max-width: 720px) { .sphere { max-width: 280px; } }
+
+/* Project workflows */
+.flow { width: 300px; max-width: 100%; height: auto; justify-self: center; overflow: visible; }
+.flow .node rect { fill: var(--bg); stroke: var(--line); }
+.flow text { font: 12px var(--mono); fill: var(--text); text-anchor: middle; }
+.flow .sub, .flow .note { font-size: 10px; fill: var(--muted); }
+.flow .ico { fill: var(--muted); }
+.flow .wire { fill: none; stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.flow .pkt { fill: var(--accent); filter: drop-shadow(0 0 5px var(--accent)); }
+.flow .node rect { animation: lit 4s ease-out infinite; }
+.flow .node.s1 rect { animation-delay: .8s; }
+.flow .node.s2 rect { animation-delay: 1.6s; }
+.flow .node.s3 rect { animation-delay: 2.4s; }
+.flow .node.s4 rect { animation-delay: 3.2s; }
+@keyframes lit { 0%, 25%, 100% { stroke: var(--line); } 6% { stroke: var(--accent); filter: drop-shadow(0 0 8px var(--accent)); } }
+
+/* Name in the hero: extruded letters swaying in 3D */
+.name { text-shadow: 1px 1px 0 var(--faint), 2px 2px 0 var(--faint), 3px 3px 0 var(--field), 5px 6px 10px rgb(0 0 0 / .25); }
+@media (prefers-reduced-motion: no-preference) { .art { animation: sway 9s ease-in-out infinite alternate; } }
+@keyframes sway { from { transform: perspective(900px) rotateY(-9deg) rotateX(6deg); } to { transform: perspective(900px) rotateY(9deg) rotateX(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .flow .pkt { display: none; } .flow .node rect { animation: none; } }

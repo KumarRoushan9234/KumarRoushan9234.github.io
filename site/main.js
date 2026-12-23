@@ -55,7 +55,7 @@ function layout() {
   let size = 10
   for (let i = 0; i < 3; i++) {
     nameEl.style.fontSize = size + "px"
-    size *= art.clientWidth / probe.getBoundingClientRect().width
+    size *= art.clientWidth / probe.offsetWidth // offsetWidth ignores the 3D sway
   }
   probe.remove()
   size = Math.floor(size * 100) / 100
@@ -191,7 +191,7 @@ for (const chip of chips) {
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pinned) { pinned = null; light(null) } })
 
-// Motion: sections rise in, stats count up, cards follow the pointer, nav tracks the section.
+// Motion: sections rise in, cards follow the pointer, nav tracks the section.
 if (!still) {
   document.documentElement.classList.add("motion")
 
@@ -203,24 +203,6 @@ if (!still) {
     }
   }, { rootMargin: "0px 0px -10% 0px" })
   for (const el of document.querySelectorAll(".reveal")) reveal.observe(el)
-
-  const counter = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue
-      counter.unobserve(entry.target)
-      const el = entry.target
-      const end = Number(el.dataset.count)
-      const t0 = performance.now()
-      const tick = (now) => {
-        const p = Math.min(1, (now - t0) / 1200)
-        const v = Math.round(end * (1 - Math.pow(1 - p, 3)))
-        el.textContent = (el.dataset.prefix || "") + v + (el.dataset.suffix || "")
-        if (p < 1) requestAnimationFrame(tick)
-      }
-      requestAnimationFrame(tick)
-    }
-  })
-  for (const el of document.querySelectorAll("[data-count]")) counter.observe(el)
 }
 
 for (const card of document.querySelectorAll(".feature, .term")) {

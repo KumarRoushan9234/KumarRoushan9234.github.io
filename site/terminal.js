@@ -20,7 +20,7 @@ const COMMANDS = {
       ["contact", "ways to reach me"],
       ["deploy", "watch a deploy"],
       ["donut", "spin a 3D donut"],
-      ["resume", "open my resume (PDF)"],
+      ["resume", "print my resume"],
       ["hire", "open your mail app"],
       ["clear", "clear the screen"],
     ].map(([cmd, what]) => ["  ", { t: cmd.padEnd(10), c: "k" }, { t: what, c: "m" }]),
@@ -51,7 +51,7 @@ const COMMANDS = {
   deploy: () => animate(deployFrame, 34, 90),
   donut: () => animate(donutFrame, 70, 70),
   ls: () => [[{ t: "work/  projects/  stack.txt  contact.txt  resume.pdf", c: "k" }]],
-  resume: () => [[{ t: "resume.pdf  ", c: "k" }, { t: "open ↗", href: "resume.pdf" }]],
+  resume: () => { printResume(); return [[{ t: "opening print dialog…  ", c: "m" }, { t: "or open the PDF ↗", href: "resume.pdf" }]] },
   hire: () => { setTimeout(() => { location.href = MAILTO }, 500); return [[{ t: "✓ ", c: "ok" }, "opening your mail app…"]] },
   github: () => { open(LINKS.github, "_blank", "noopener"); return [[{ t: "opening github…", c: "m" }]] },
   linkedin: () => { open(LINKS.linkedin, "_blank", "noopener"); return [[{ t: "opening linkedin…", c: "m" }]] },
@@ -60,7 +60,7 @@ const COMMANDS = {
   echo: (arg) => [[arg]],
   exit: () => [[{ t: "there is no escape. try ", c: "m" }, { t: "hire", c: "k" }]],
 }
-const ALIASES = { email: "hire", mail: "hire", "sudo hire kumar": "hire", "sudo hire": "hire", "cat contact.txt": "contact", "cat stack.txt": "stack", skills: "stack", about: "whoami", work: "now", "cat resume.pdf": "resume" }
+const ALIASES = { email: "hire", mail: "hire", "sudo hire kumar": "hire", "sudo hire": "hire", "cat contact.txt": "contact", "cat stack.txt": "stack", skills: "stack", about: "whoami", work: "now", "cat resume.pdf": "resume", "print resume": "resume" }
 
 const term = document.querySelector("[data-term]")
 const out = term.querySelector(".term-out")
@@ -75,6 +75,12 @@ let interrupted = false
 let queue = Promise.resolve()
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, still ? 0 : ms))
+
+// Printing shows only the sheet (see the print styles), so wait until that image is ready.
+async function printResume() {
+  await document.querySelector(".sheet").decode().catch(() => {})
+  print()
+}
 
 // Commands that move: one block redrawn frame by frame until it ends or the visitor takes over.
 async function animate(draw, frames, ms) {
